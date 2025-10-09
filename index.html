@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cultural Preservation and Digital Harmony</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="box">
+        <h2>Cultural Preservation & Digital Harmony</h2>
+        <p>Upload your folk or classical music to generate Sargam notation.</p>
+        
+        <input type="file" id="audioUpload" accept="audio/*">
+        <br><br>
+        <button id="uploadBtn">Transcribe Notes</button>
+        
+        <div id="notationDisplay">Your notation will appear here...</div>
+    </div>
+
+    <script>
+        // YOUR JAVASCRIPT LOGIC IS UNCHANGED
+        document.getElementById('uploadBtn').onclick = async function() {
+            const input = document.getElementById('audioUpload');
+            const display = document.getElementById('notationDisplay');
+
+            if (!input.files.length) {
+                display.textContent = "Please select an audio file first!";
+                return;
+            }
+            
+            display.textContent = "Analyzing melody... 🎶"; // User feedback during processing
+            const file = input.files[0];
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/predict/', { method: 'POST', body: formData });
+                const data = await response.json();
+                
+                if (data.error) {
+                    display.textContent = "Error: " + data.error;
+                } else if (!data.notes || data.notes.length === 0) {
+                    display.textContent = "No notes were detected in the audio.";
+                } else {
+                    display.textContent = "Predicted Notes: " + data.notes.join("  |  ");
+                }
+            } catch (e) {
+                display.textContent = "A server error occurred. Please try again!";
+            }
+        }
+    </script>
+</body>
+</html>
