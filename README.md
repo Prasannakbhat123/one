@@ -92,7 +92,7 @@ uvicorn myapp:app --reload --port 5000
 ## 👥 Credits
 
 Built for Manipal Hackathon 2025  
-Developed by Team SwaraManjari
+Developed by Team Harmony
 
 ---
 
