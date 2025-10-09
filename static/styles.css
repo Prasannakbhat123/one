@@ -1,0 +1,87 @@
+/* --- General Body and Background Styling --- */
+body {
+    background-color: #F5F5DC; /* Warm Ivory background */
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: #4A2C2A; /* Deep Brown text color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* Optional: Subtle background motif */
+    background-image: url('https://www.transparenttextures.com/patterns/clean-gray-paper.png');
+}
+
+/* --- Main Content Box --- */
+.box {
+    background-color: #FFFFFF; /* Clean white for the main card */
+    padding: 40px;
+    border-radius: 20px; /* Soft, rounded corners */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    border-top: 5px solid #FFD700; /* Gold accent on top */
+}
+
+/* --- Headings and Paragraphs --- */
+h2 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #4A2C2A; /* Deep Brown */
+    margin-bottom: 10px;
+}
+
+p {
+    color: #6D4C41; /* Softer brown for paragraphs */
+    margin-bottom: 30px;
+}
+
+/* --- Buttons and Inputs Styling --- */
+input[type="file"] {
+    color: #4A2C2A;
+}
+
+/* Style the button that appears for file selection */
+input[type="file"]::file-selector-button {
+    background-color: #EFEBE9;
+    color: #4A2C2A;
+    border: 1px solid #D7CCC8;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #D7CCC8;
+}
+
+#uploadBtn {
+    background-color: #FF9933; /* Vibrant Saffron for the main button */
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#uploadBtn:hover {
+    background-color: #FB8C00; /* Slightly darker Saffron on hover */
+    transform: translateY(-2px);
+}
+
+/* --- Notation Display Area --- */
+#notationDisplay {
+    margin-top: 30px;
+    padding: 20px;
+    min-height: 50px;
+    background-color: #F5F5DC; /* Ivory background to match the page */
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4A2C2A;
+    line-height: 1.5;
+}
