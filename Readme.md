@@ -49,6 +49,7 @@ For a complete technical review and local setup, follow these instructions:
 2. **Open the project folder in VS Code or terminal.**
 
 3. **Create and activate a Python virtual environment (Python 3.13.8 or lower required):**
+   Install python from https://www.python.org/downloads/release/python-3138/
    ```
    python -m venv saregama_env
    ```
@@ -61,19 +62,19 @@ For a complete technical review and local setup, follow these instructions:
      source saregama_env/bin/activate
      ```
 
-4. **Install project dependencies:**
+5. **Install project dependencies:**
    ```
    pip install fastapi "uvicorn[standard]" joblib librosa numpy jupyter scikit-learn pandas matplotlib
    ```
 
-5. **Run the FastAPI app:**
+6. **Run the FastAPI app:**
    ```
    uvicorn myapp:app --reload --port 5000
    ```
    - Open browser at `http://127.0.0.1:5000`
    - Upload `.wav` or `.mp3` files to get Sa Re Ga Ma notation.
 
-6. **Optional: Retrain the machine learning model**
+7. **Optional: Retrain the machine learning model**
    - Run `SwaraManjari.ipynb` and save the model as `model_rf.joblib` to overwrite.
 
 ***
