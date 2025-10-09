@@ -36,7 +36,7 @@ SwaraManjari-Notator/
 ### 2. Open your project folder in VS Code.
 
 ### 3. Create and activate a Python virtual environment (recommended):
-
+NOTE: this file can only be run in Python 3.13.8 and lower 
 ```
 python -m venv saregama_env
 
