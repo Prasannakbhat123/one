@@ -1,107 +1,102 @@
-# Manipal Hackathon 2025: [Project Name]
+# Manipal Hackathon 2025: SwaraManjari Notator
 
-> **Note:** This is a template. Please edit all sections marked with `<...>` and fill in your project's specific details before submission.
+> **Note:** This README describes how to set up and run the SwaraManjari Notator project that converts Indian classical music audio files to Sa Re Ga Ma notation using Machine Learning and FastAPI.
 
-**Team Name:** `<Insert Team Name>`
+**Team Name:** Team Harmony
 
-**Problem Statement:** `<Briefly State the Problem Statement Title/ID>`
+**Problem Statement:** Convert Indian Classical Music Audios to Sa Re Ga Ma Notation
 
----
+***
 
 ## Introduction
 
-Provide a clear and concise overview of your problem statement and proposed solution. Explain the "what," "why," and "how" of your project in under 150 words. What problem are you solving? Why is it important? How does your solution address it?
+SwaraManjari Notator bridges the gap between tradition and modern technology by converting soulful Indian folk and classical music into precise Sa Re Ga Ma notation. This AI-powered tool preserves India’s rich musical heritage by offering an accessible and automated notation conversion solution using machine learning and FastAPI, all integrated into a seamless frontend interface.
 
----
+***
 
 ## Access & Live Demo
 
-* **Deployed Website:** [**https://your-project-link.com**](https://your-project-link.com)
-* **Mobile App (APK):** [`android/build/my-app.apk`](android/build/my-app.apk)
+*(Link to deployed website or app if available; otherwise, indicate local deployment only)*
 
----
+***
 
 ## Local Deployment Instructions
 
-The deployed link provides a convenient way to view our project. However, for a complete technical review, code verification, and to ensure reproducibility, the following instructions are provided to set up and run the project locally. This allows for a thorough assessment of the project's architecture and build process.
+For a complete technical review and local setup, follow these instructions:
 
-### Method 1: Using Docker 
+### Method 1: Using Python Virtual Environment (Recommended)
 
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/Manipal-Hackathon-2025/your-team-repo.git](https://github.com/Manipal-Hackathon-2025/your-team-repo.git)
-    cd your-team-repo
-    ```
+1. **Clone or download the repository and organize files as below:**
+   ```
+   SwaraManjari-Notator/
+   ├── data/
+   │   ├── Da/
+   │   ├── Ga/
+   │   ├── Ma/
+   │   ├── Ni/
+   │   ├── Pa/
+   │   ├── Re/
+   │   └── Sa/
+   ├── static/
+   │   └── styles.css
+   ├── index.html
+   ├── model_rf.joblib
+   ├── myapp.py
+   ├── SwaraManjari.ipynb
+   ├── saregama_dataset.csv
+   ```
 
-2.  **Build the Docker image:**
-    ```bash
-    docker build -t hackathon-app .
-    ```
+2. **Open the project folder in VS Code or terminal.**
 
-3.  **Run the Docker container:**
-    ```bash
-    docker run -it --rm -p 3000:3000 hackathon-app
-    ```
+3. **Create and activate a Python virtual environment (Python 3.13.8 or lower required):**
+   ```
+   python -m venv saregama_env
+   ```
+   - Windows:
+     ```
+     saregama_env\Scripts\activate
+     ```
+   - Mac/Linux:
+     ```
+     source saregama_env/bin/activate
+     ```
 
-4.  **Access the application:**
-    Navigate to [http://localhost:3000](http://localhost:3000) in your web browser.
+4. **Install project dependencies:**
+   ```
+   pip install fastapi "uvicorn[standard]" joblib librosa numpy jupyter scikit-learn pandas matplotlib
+   ```
 
-### Method 2: Without Docker
+5. **Run the FastAPI app:**
+   ```
+   uvicorn myapp:app --reload --port 5000
+   ```
+   - Open browser at `http://127.0.0.1:5000`
+   - Upload `.wav` or `.mp3` files to get Sa Re Ga Ma notation.
 
-**System Requirements:**
-*(Note: Modify the dependencies as per your project’s actual configuration.)*
-* `Node.js (e.g., v18.x or later)`
-* `npm (e.g., v9.x or later)`
-* `Python (e.g., v3.9 or later)`
+6. **Optional: Retrain the machine learning model**
+   - Run `SwaraManjari.ipynb` and save the model as `model_rf.joblib` to overwrite.
 
-**Steps:**
-
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/Manipal-Hackathon-2025/your-team-repo](https://github.com/Manipal-Hackathon-2025/your-team-repo)
-    cd your-team-repo
-    ```
-
-2.  **Install dependencies:**
-    *(Provide specific commands for frontend/backend if they are in separate folders)*
-    ```bash
-    npm install
-    ```
-
-3.  **Start the server:**
-    ```bash
-    npm run start
-    ```
-
-4.  **Access the application:**
-    Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
+***
 
 ## Features
 
-Here are the key functionalities of our project:
-
-#### Mobile Application
-
-* **Feature 1:** A detailed description of the first key feature and its benefit to the user.
-* **Feature 2:** A clear explanation of the second unique feature and the problem it solves.
-* **Feature 3:** A concise summary of the third key capability and its impact.
-
 #### Web Application
 
-* **Feature 1:** A detailed description of the first web-specific feature.
-* **Feature 2:** A clear explanation of the second major functionality available on the web platform.
-* **Feature 3:** A concise summary of the third enhancement for web users.
+* Upload Indian classical music `.wav` or `.mp3` audio files.
+* AI-powered conversion to Sa Re Ga Ma notation.
+* Interactive UI for uploading and viewing notation results.
+* Retrain ML model using included notebook for improved accuracy.
 
----
+***
 
 ## Tech Stack
 
-List the primary technologies, frameworks, and tools used to build your project.
+* **Frontend:** HTML, CSS, JavaScript
+* **Backend:** FastAPI (Python)
+* **Machine Learning:** scikit-learn, librosa
+* **Data:** Custom dataset of Indian classical music notes
+* **Deployment:** Local server using Uvicorn
 
-* **Frontend:** `(e.g., React, Angular, Vue.js, Flutter)`
-* **Backend:** `(e.g., Node.js, Django, Flask, Express.js)`
-* **Database:** `(e.g., MongoDB, PostgreSQL, Firebase)`
-* **Machine Learning:** `(e.g., TensorFlow, PyTorch, scikit-learn)`
-* **Deployment:** `(e.g., Docker, Vercel, AWS, Google Cloud)`
+***
+
+If you need assistance with deployment, retraining model, or frontend integration, feel free to ask!
