@@ -37,6 +37,7 @@ SwaraManjari-Notator/
 
 ### 3. Create and activate a Python virtual environment (recommended):
 NOTE: this file can only be run in Python 3.13.8 and lower 
+Install python from https://www.python.org/downloads/release/python-3138/
 ```
 python -m venv saregama_env
 
